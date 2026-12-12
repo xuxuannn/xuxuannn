@@ -145,8 +145,8 @@ def hero():
 
     s.text(56, 118, "Hi, I'm Rachel", 50, INK, 700)
     s.text(58, 152, "Lim Han Xuan", 18, PINK, 600)
-    s.text(58, 180, "Student developer from Malaysia,", 16, TEXT2)
-    s.text(58, 202, "usually making something soft and pink.", 16, TEXT2)
+    s.text(58, 180, "Computer Science student at Sunway University.", 16, TEXT2)
+    s.text(58, 202, "Into AI, new tech and anything soft and pink.", 16, TEXT2)
     x = 56
     for label, bg, fg, _ in KINDS:
         x += s.chip(x, 228, label, bg, fg, size=12, h=26, padx=11) + 7
@@ -209,7 +209,7 @@ def hero():
     # sticky note on the monitor
     s.add('<g transform="rotate(8 822 92)"><rect x="806" y="78" width="34" height="32" rx="3" fill="#FFE3A1"/>'
           '<path d="M812 90h20M812 98h14" stroke="#E0B85A" stroke-width="2.5" stroke-linecap="round"/></g>')
-    s.save("hero-desk.svg")
+    s.save("hero-cs.svg")
 
 
 # ------------------------------------------------------------------ divider
@@ -270,7 +270,7 @@ def footer():
 
 
 if __name__ == "__main__":
-    for old in ("mochi-wave.svg", "hero.svg", "divider.svg", "footer.svg"):
+    for old in ("mochi-wave.svg", "hero.svg", "divider.svg", "footer.svg", "hero-desk.svg"):
         if os.path.exists(os.path.join(OUT, old)):
             os.remove(os.path.join(OUT, old))
     hero()

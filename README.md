@@ -1,9 +1,9 @@
-<img src="assets/hero-desk.svg" width="100%" alt="Hi, I'm Rachel (Lim Han Xuan). A cosy desk with code scrolling on the monitor."/>
+<img src="assets/hero-cs.svg" width="100%" alt="Hi, I'm Rachel (Lim Han Xuan). A cosy desk with code scrolling on the monitor."/>
 
 <div align="center">
 
 <a href="https://github.com/xuxuannn">
-  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=1200&color=EC6A95&center=true&vCenter=true&width=560&lines=Student+developer+%F0%9F%8E%93;Web+%E2%80%A2+Mobile+%E2%80%A2+Data+%E2%80%A2+Desktop;Soft+colours%2C+clean+screens+%F0%9F%8C%B8;Probably+building+something+pink+%F0%9F%92%BB" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=1200&color=EC6A95&center=true&vCenter=true&width=560&lines=CS+student+%40+Sunway+University+%F0%9F%8E%93;AI+enthusiast+%F0%9F%A4%96;Web+%E2%80%A2+Mobile+%E2%80%A2+Data+%E2%80%A2+Desktop;Soft+colours%2C+clean+screens+%F0%9F%8C%B8;Probably+building+something+pink+%F0%9F%92%BB" alt="Typing SVG"/>
 </a>
 
 <br/>
@@ -21,7 +21,9 @@
 
 <img src="assets/terminal.svg" align="right" width="230" alt="A tiny terminal saying hello"/>
 
-- 🎓 Student developer at **Sunway University**, Malaysia
+- 🎓 Pursuing a **Bachelor of Computer Science** at **Sunway University**, Malaysia
+- 🤖 Really into **AI**: I use it every day and love digging into how it works
+- 🔍 Always exploring new technology and trying out new tools
 - 🧁 I build across web, mobile, desktop and data
 - 🎨 I care a lot about how apps feel, and most of mine end up pink
 - 🗣️ I speak English and 中文
