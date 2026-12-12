@@ -1,9 +1,9 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FFDCE7,100:EC6A95&height=220&section=header&text=Hi%2C%20I'm%20Rachel%20%F0%9F%8D%A1&fontSize=52&fontColor=4A3B45&fontAlignY=36&desc=Lim%20Han%20Xuan%20%E2%80%A2%20Sunway%20University%2C%20Malaysia&descSize=18&descAlignY=56&descAlign=50&animation=fadeIn" width="100%" alt="Hi, I'm Rachel"/>
+<img src="assets/hero.svg" width="100%" alt="Hi, I'm Rachel (Lim Han Xuan). A little mochi typing at a desk."/>
 
 <div align="center">
 
 <a href="https://github.com/xuxuannn">
-  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=1200&color=EC6A95&center=true&vCenter=true&width=560&lines=Student+developer+%F0%9F%8E%93;Building+Memochi%2C+my+pocket+workspace+%F0%9F%8D%A1;Web+%E2%80%A2+Mobile+%E2%80%A2+Data+%E2%80%A2+Desktop;Soft+colours%2C+clean+screens+%F0%9F%8C%B8" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=1200&color=EC6A95&center=true&vCenter=true&width=560&lines=Student+developer+%F0%9F%8E%93;Web+%E2%80%A2+Mobile+%E2%80%A2+Data+%E2%80%A2+Desktop;Soft+colours%2C+clean+screens+%F0%9F%8C%B8;Probably+making+something+pink+%F0%9F%8D%A1" alt="Typing SVG"/>
 </a>
 
 <br/>
@@ -14,14 +14,19 @@
 
 </div>
 
+<img src="assets/divider.svg" width="100%" alt=""/>
+
 ## 🌸 About me
 
+<img src="assets/mochi-wave.svg" align="right" width="200" alt="A mochi waving hello"/>
+
 - 🎓 Student developer at **Sunway University**, Malaysia
-- 🔭 Currently building **[Memochi](https://github.com/xuxuannn/memochi)**, a budget + calendar + to-do PWA that lives on my iPhone home screen
-- 🤖 Playing with AI quick capture: type a note, and Memochi files it as the right entry
-- 🌱 Learning more about Supabase, PWAs and good UI/UX
-- 🎨 I care a lot about how apps feel, and most of my projects end up pink
-- 📫 Reach me at **limhanxuan2002@gmail.com**
+- 🧁 I build across web, mobile, desktop and data
+- 🎨 I care a lot about how apps feel, and most of mine end up pink
+- 🗣️ I speak English and 中文
+- 📫 Say hi at **limhanxuan2002@gmail.com**
+
+<br clear="right"/>
 
 ## 🛠️ Tech stack
 
@@ -31,7 +36,7 @@
   <img src="https://skillicons.dev/icons?i=java,androidstudio,python,sklearn,scala,figma,git,github,vscode,vercel&theme=light&perline=10" alt="Mobile, data, desktop and tools"/>
 </p>
 
-## 🍡 Featured projects
+## 🍡 Things I've made
 
 | | Project | What it is | Built with |
 |:-:|---|---|---|
@@ -42,6 +47,8 @@
 | 🗺️ | **[A* House Tour Planner](https://github.com/xuxuannn/astar-house-tour-planner)** | A* search for the fastest route through six houses, with fuel and CO₂ estimates | ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white&style=flat-square) ![Matplotlib](https://img.shields.io/badge/-Matplotlib-11557C?style=flat-square) |
 | 💼 | **[CareerCrafters](https://github.com/xuxuannn/portfolio-management-website)** | Portfolio site where users publish career profiles and recruiters search them | ![PHP](https://img.shields.io/badge/-PHP-777BB4?logo=php&logoColor=white&style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?logo=mysql&logoColor=white&style=flat-square) |
 | 📱 | **[To-Do List](https://github.com/xuxuannn/ToDo-List-App)** & **[BMI Calculator](https://github.com/xuxuannn/bmi-calculator-android)** | Two small Android apps | ![Java](https://img.shields.io/badge/-Java-ED8B00?logo=openjdk&logoColor=white&style=flat-square) ![Android](https://img.shields.io/badge/-Android-3DDC84?logo=android&logoColor=white&style=flat-square) |
+
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## 📊 GitHub stats
 
@@ -59,4 +66,4 @@
   <img src="https://raw.githubusercontent.com/xuxuannn/xuxuannn/output/snake.svg" width="100%" alt="Snake eating my contributions"/>
 </picture>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:EC6A95,100:FFDCE7&height=120&section=footer" width="100%" alt=""/>
+<img src="assets/footer.svg" width="100%" alt="Four mochis saying thanks for dropping by"/>
