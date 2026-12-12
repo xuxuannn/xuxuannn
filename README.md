@@ -1,9 +1,9 @@
-<img src="assets/hero.svg" width="100%" alt="Hi, I'm Rachel (Lim Han Xuan). A little mochi typing at a desk."/>
+<img src="assets/hero.svg" width="100%" alt="Hi, I'm Rachel (Lim Han Xuan). A cosy desk with code scrolling on the monitor."/>
 
 <div align="center">
 
 <a href="https://github.com/xuxuannn">
-  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=1200&color=EC6A95&center=true&vCenter=true&width=560&lines=Student+developer+%F0%9F%8E%93;Web+%E2%80%A2+Mobile+%E2%80%A2+Data+%E2%80%A2+Desktop;Soft+colours%2C+clean+screens+%F0%9F%8C%B8;Probably+making+something+pink+%F0%9F%8D%A1" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=1200&color=EC6A95&center=true&vCenter=true&width=560&lines=Student+developer+%F0%9F%8E%93;Web+%E2%80%A2+Mobile+%E2%80%A2+Data+%E2%80%A2+Desktop;Soft+colours%2C+clean+screens+%F0%9F%8C%B8;Probably+building+something+pink+%F0%9F%92%BB" alt="Typing SVG"/>
 </a>
 
 <br/>
@@ -19,7 +19,7 @@
 
 ## 🌸 About me
 
-<img src="assets/mochi-wave.svg" align="right" width="200" alt="A mochi waving hello"/>
+<img src="assets/terminal.svg" align="right" width="230" alt="A tiny terminal saying hello"/>
 
 - 🎓 Student developer at **Sunway University**, Malaysia
 - 🧁 I build across web, mobile, desktop and data
@@ -37,7 +37,7 @@
   <img src="https://skillicons.dev/icons?i=java,androidstudio,python,sklearn,scala,figma,git,github,vscode,vercel&theme=light&perline=10" alt="Mobile, data, desktop and tools"/>
 </p>
 
-## 🍡 Things I've made
+## 💻 Things I've made
 
 | | Project | What it is | Built with |
 |:-:|---|---|---|
@@ -67,4 +67,4 @@
   <img src="https://raw.githubusercontent.com/xuxuannn/xuxuannn/output/snake.svg" width="100%" alt="Snake eating my contributions"/>
 </picture>
 
-<img src="assets/footer.svg" width="100%" alt="Four mochis saying thanks for dropping by"/>
+<img src="assets/footer.svg" width="100%" alt="Thanks for dropping by"/>

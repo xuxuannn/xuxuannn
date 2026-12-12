@@ -1,4 +1,4 @@
-"""Draws the little animated mochi illustrations for the profile README.
+"""Draws the little animated illustrations for the profile README.
 
 Run:  python assets/src/draw.py      (needs: pip install fonttools brotli)
 
@@ -24,7 +24,7 @@ PINK = "#EC6A95"
 BLUSH = "#F7A1BC"
 PAPER = "#FFF5F8"
 
-# The four project kinds. Each one also has its own mochi.
+# The four project kinds.
 KINDS = [
     ("Web apps", "#FFDCE7", "#A8274F", "#FFC7D9"),
     ("Mobile", "#D8F1E3", "#146B43", "#BFE8D2"),
@@ -92,26 +92,6 @@ class Svg:
             fh.write(svg)
 
 
-def mochi(body="#FFFFFF", cheek=BLUSH, bow=None, arm=None, eye_cls="eye", mouth=True):
-    """A mochi centred on x=0 with its bottom at y=12. About 70 wide, 37 tall."""
-    g = [f'<path d="M-34 0a34 25 0 0 1 68 0c0 9-15 12-34 12S-34 9-34 0z" fill="{body}"/>',
-         '<path d="M-26 6c10 4 42 4 52 0" stroke="#000" stroke-opacity=".06" stroke-width="3" fill="none" stroke-linecap="round"/>']
-    for dx in (-8, 8):
-        g.append(f'<ellipse class="{eye_cls}" cx="{dx}" cy="-7" rx="2.6" ry="3.4" fill="{INK}" '
-                 f'style="transform-origin:{dx}px -7px"/>')
-    for dx in (-15, 15):
-        g.append(f'<ellipse cx="{dx}" cy="-1" rx="4.4" ry="2.4" fill="{cheek}" opacity=".9"/>')
-    if mouth:
-        g.append(f'<path d="M-3 -2q3 3 6 0" stroke="{INK}" stroke-width="1.6" fill="none" stroke-linecap="round"/>')
-    if bow:
-        g.append(f'<g transform="translate(14 -22) rotate(18)">'
-                 f'<path d="M0 0l-9-6v12z M0 0l9-6v12z" fill="{bow}" stroke="{bow}" stroke-width="3" stroke-linejoin="round"/>'
-                 f'<circle r="3" fill="{bow}"/><circle r="1.4" fill="#fff" opacity=".6"/></g>')
-    if arm:
-        g.append(arm)
-    return "".join(g)
-
-
 def heart(x, y, s, fill, cls=""):
     return (f'<path class="{cls}" transform="translate({x} {y}) scale({s})" '
             f'd="M0 4C-6-2-12 0-12 5c0 5 7 9 12 13 5-4 12-8 12-13 0-5-6-7-12-1z" fill="{fill}"/>')
@@ -122,25 +102,47 @@ def sparkle(x, y, s, fill, cls):
             f'd="M{x} {y-s}Q{x} {y} {x+s} {y}Q{x} {y} {x} {y+s}Q{x} {y} {x-s} {y}Q{x} {y} {x} {y-s}z" fill="{fill}"/>')
 
 
-BLINK = "@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}.eye{animation:blink 4.5s infinite}"
 
 
 # --------------------------------------------------------------------- hero
+CODE = [  # (indent, [(width, colour), ...]) -- abstract "syntax highlighted" code
+    (0, [(46, PINK), (70, "#C9B8FF")]),
+    (1, [(30, "#7FD1A8"), (90, "#E9D9E2")]),
+    (1, [(56, "#FFC46B"), (40, PINK)]),
+    (2, [(80, "#C9B8FF")]),
+    (2, [(36, "#7FD1A8"), (54, "#E9D9E2"), (20, PINK)]),
+    (1, [(24, PINK)]),
+    (0, []),
+    (0, [(60, "#FFC46B"), (44, "#C9B8FF")]),
+    (1, [(96, "#E9D9E2")]),
+    (1, [(40, "#7FD1A8"), (60, PINK)]),
+    (2, [(70, "#C9B8FF")]),
+    (0, [(24, PINK)]),
+]
+
+
+def code_block(x, y, lh=15):
+    out = []
+    for i, (ind, toks) in enumerate(CODE):
+        cx = x + ind * 14
+        yy = y + i * lh
+        out.append(f'<text x="{x-18}" y="{yy+3.5}" font-size="9" fill="#D8BCC8">{i+1}</text>')
+        for w, c in toks:
+            out.append(f'<rect x="{cx}" y="{yy-3.5}" width="{w*.62:.1f}" height="7" rx="3.5" fill="{c}"/>')
+            cx += w * .62 + 5
+    return "".join(out), len(CODE) * lh
+
+
 def hero():
-    s = Svg(900, 300, "Hi, I'm Rachel. A mochi typing at a desk.")
+    s = Svg(900, 300, "Hi, I'm Rachel. A cosy desk with code scrolling on the monitor.")
     s.add('<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
           '<stop offset="0" stop-color="#FFF1F5"/><stop offset="1" stop-color="#FFDCE7"/></linearGradient>'
-          '<clipPath id="card"><rect width="900" height="300" rx="28"/></clipPath></defs>')
-    s.add('<rect width="900" height="300" rx="28" fill="url(#bg)"/><g clip-path="url(#card)">')
+          '<clipPath id="card"><rect width="900" height="300" rx="28"/></clipPath>'
+          '<clipPath id="scr"><rect x="586" y="62" width="234" height="140" rx="8"/></clipPath></defs>')
+    s.add('<rect width="900" height="300" rx="28" fill="url(#bg)"/><g clip-path="url(#card)">'
+          '<circle cx="860" cy="30" r="96" fill="#FFC7D9" opacity=".45"/>'
+          '<circle cx="410" cy="310" r="80" fill="#FFFFFF" opacity=".5"/></g>')
 
-    # soft background blobs and a window with a little moon
-    s.add('<circle cx="840" cy="40" r="90" fill="#FFC7D9" opacity=".45"/>')
-    s.add('<circle cx="430" cy="300" r="70" fill="#FFFFFF" opacity=".5"/></g>')
-    s.add('<rect x="478" y="44" width="88" height="76" rx="14" fill="#FFFFFF" opacity=".8"/>'
-          '<path d="M522 44v76M478 82h88" stroke="#FFDCE7" stroke-width="4"/>'
-          '<circle cx="545" cy="64" r="9" fill="#FFE3A1"/><circle cx="549" cy="61" r="8" fill="#FFFFFF"/>')
-
-    # text side
     s.text(56, 118, "Hi, I'm Rachel", 50, INK, 700)
     s.text(58, 152, "Lim Han Xuan", 18, PINK, 600)
     s.text(58, 180, "Student developer from Malaysia,", 16, TEXT2)
@@ -149,123 +151,130 @@ def hero():
     for label, bg, fg, _ in KINDS:
         x += s.chip(x, 228, label, bg, fg, size=12, h=26, padx=11) + 7
 
-    # sparkles
     s.style("@keyframes tw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}"
             ".tw1{animation:tw 2.4s infinite}.tw2{animation:tw 2.4s .8s infinite}.tw3{animation:tw 2.4s 1.6s infinite}")
     s.add(sparkle(402, 70, 9, PINK, "tw1"))
-    s.add(sparkle(440, 196, 6, "#C9B8FF", "tw2"))
-    s.add(sparkle(612, 34, 7, "#FFD27A", "tw3"))
+    s.add(sparkle(470, 150, 6, "#C9B8FF", "tw2"))
+    s.add(sparkle(850, 120, 7, "#FFD27A", "tw3"))
 
     # desk
-    s.add('<rect x="470" y="240" width="410" height="14" rx="7" fill="#F2B6CA"/>'
-          '<rect x="500" y="254" width="10" height="46" fill="#F2B6CA"/><rect x="840" y="254" width="10" height="46" fill="#F2B6CA"/>')
+    s.add('<rect x="470" y="248" width="410" height="14" rx="7" fill="#F2B6CA"/>')
 
-    # monitor with code that types itself
-    s.add(f'<rect x="640" y="78" width="200" height="132" rx="16" fill="{INK}"/>'
-          f'<rect x="650" y="88" width="180" height="104" rx="9" fill="{PAPER}"/>'
-          f'<rect x="728" y="210" width="24" height="20" fill="{INK}"/><rect x="706" y="228" width="68" height="12" rx="6" fill="{INK}"/>')
-    rows = [(664, 104, 70, PINK, 0), (676, 122, 110, "#C9B8FF", .5), (676, 140, 84, "#7FD1A8", 1.0),
-            (688, 158, 120, "#FFC46B", 1.5), (664, 176, 50, PINK, 2.0)]
-    kf = []
-    for i, (x0, y0, w, c, d) in enumerate(rows):
-        a, b = 6 + i * 9, 14 + i * 9
-        kf.append(f"@keyframes c{i}{{0%,{a}%{{transform:scaleX(0)}}{b}%,88%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}"
-                  f".c{i}{{transform-origin:{x0}px {y0}px;animation:c{i} 7s infinite}}")
-        s.add(f'<rect class="c{i}" x="{x0}" y="{y0-5}" width="{w}" height="10" rx="5" fill="{c}"/>')
-    s.style("".join(kf))
+    # monitor
+    s.add(f'<rect x="574" y="50" width="258" height="166" rx="18" fill="{INK}"/>'
+          f'<rect x="586" y="62" width="234" height="140" rx="8" fill="{PAPER}"/>'
+          f'<rect x="690" y="216" width="26" height="22" fill="{INK}"/><rect x="664" y="236" width="78" height="12" rx="6" fill="{INK}"/>')
+    # editor chrome
+    s.add('<rect x="586" y="62" width="234" height="18" rx="8" fill="#FBE3EB"/><rect x="586" y="72" width="234" height="8" fill="#FBE3EB"/>')
+    for i, c in enumerate(("#FF8FA8", "#FFC46B", "#7FD1A8")):
+        s.add(f'<circle cx="{598+i*11}" cy="71" r="3.5" fill="{c}"/>')
+    # scrolling code: two copies stacked, moved up by exactly one copy's height
+    block, hgt = code_block(612, 96)
+    s.style(f"@keyframes scroll{{0%{{transform:translateY(0)}}100%{{transform:translateY(-{hgt}px)}}}}"
+            f".scroll{{animation:scroll 9s linear infinite}}")
+    s.add(f'<g clip-path="url(#scr)"><g transform="translate(0 0)"><g class="scroll">{block}'
+          f'<g transform="translate(0 {hgt})">{block}</g></g></g></g>')
+    s.add('<rect x="586" y="62" width="234" height="18" rx="8" fill="#FBE3EB"/><rect x="586" y="72" width="234" height="8" fill="#FBE3EB"/>')
+    for i, c in enumerate(("#FF8FA8", "#FFC46B", "#7FD1A8")):
+        s.add(f'<circle cx="{598+i*11}" cy="71" r="3.5" fill="{c}"/>')
     s.style("@keyframes cur{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:cur 1s infinite}")
-    s.add(f'<rect class="cur" x="720" y="171" width="3" height="11" rx="1.5" fill="{INK}"/>')
+    s.add(f'<rect class="cur" x="700" y="186" width="3" height="11" rx="1.5" fill="{PINK}"/>')
 
-    # cup with steam
-    s.add('<path d="M858 214h20v18a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#FFFFFF"/>'
-          '<path d="M878 220h3a5 5 0 0 1 0 10h-3" stroke="#FFFFFF" stroke-width="3" fill="none"/>'
-          f'<rect x="858" y="222" width="20" height="4" fill="{BLUSH}"/>')
+    # keyboard with keys lighting up
+    s.add('<rect x="520" y="234" width="120" height="14" rx="5" fill="#FFFFFF"/>')
+    keys = []
+    for i in range(9):
+        d = (i * 7 % 9) * .22
+        keys.append(f".k{i}{{animation:key 2s {d:.2f}s infinite}}")
+        s.add(f'<rect class="k{i}" x="{526+i*12.4:.1f}" y="238" width="9" height="6" rx="2" fill="#F5D3DF"/>')
+    s.style("@keyframes key{0%,8%{fill:" + PINK + "}12%,100%{fill:#F5D3DF}}" + "".join(keys))
+
+    # plant
+    s.style("@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}"
+            ".sway{animation:sway 3s ease-in-out infinite;transform-origin:500px 226px}")
+    s.add('<g class="sway"><path d="M500 226c-4-18-18-24-26-22 4 10 14 20 26 22z" fill="#7FD1A8"/>'
+          '<path d="M500 226c2-20 14-30 24-30-2 12-12 26-24 30z" fill="#9EE3BE"/>'
+          '<path d="M500 226c-1-14 2-26 6-34 4 10 0 26-6 34z" fill="#5FBF8E"/></g>')
+    s.add('<path d="M484 222h32l-4 26h-24z" fill="#FFFFFF"/><rect x="482" y="218" width="36" height="7" rx="3" fill="#FFE3EC"/>')
+
+    # mug with steam
+    s.add('<path d="M846 222h22v18a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z" fill="#FFFFFF"/>'
+          '<path d="M868 228h3a5 5 0 0 1 0 10h-3" stroke="#FFFFFF" stroke-width="3" fill="none"/>'
+          f'<rect x="846" y="230" width="22" height="4" fill="{BLUSH}"/>')
     s.style("@keyframes st{0%{transform:translateY(6px);opacity:0}40%{opacity:.8}100%{transform:translateY(-14px);opacity:0}}"
             ".st1{animation:st 2.6s infinite}.st2{animation:st 2.6s 1.3s infinite}")
-    s.add('<path class="st1" d="M864 206q-4-6 0-12t0-12" stroke="#E7B4C6" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
-    s.add('<path class="st2" d="M872 206q-4-6 0-12t0-12" stroke="#E7B4C6" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
+    s.add('<path class="st1" d="M853 214q-4-6 0-12t0-12" stroke="#E7B4C6" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
+    s.add('<path class="st2" d="M861 214q-4-6 0-12t0-12" stroke="#E7B4C6" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
 
-    # mochi with a bow, bobbing while it types
-    s.style(BLINK)
-    s.style("@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}.bob{animation:bob .9s ease-in-out infinite}"
-            "@keyframes tapL{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}"
-            ".tapL{animation:tapL .3s infinite}.tapR{animation:tapL .3s .15s infinite}")
-    s.add('<ellipse cx="580" cy="242" rx="62" ry="6" fill="#E7A3BB" opacity=".5"/>')
-    s.add(f'<g transform="translate(580 214) scale(1.9)"><g class="bob">{mochi(bow=PINK)}</g></g>')
-    # keyboard + little hands
-    s.add(f'<rect x="580" y="228" width="96" height="14" rx="5" fill="#FFFFFF"/>')
-    for i in range(7):
-        s.add(f'<rect x="{586+i*12.5:.1f}" y="232" width="9" height="6" rx="2" fill="#F5D3DF"/>')
-    s.add(f'<ellipse class="tapL" cx="600" cy="230" rx="8" ry="5" fill="#FFFFFF" stroke="#F3D6E0"/>'
-          f'<ellipse class="tapR" cx="626" cy="230" rx="8" ry="5" fill="#FFFFFF" stroke="#F3D6E0"/>')
-
-    # hearts floating up from the mochi
-    s.style("@keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-70px);opacity:0}}"
-            ".h1{animation:up 3.6s infinite}.h2{animation:up 3.6s 1.2s infinite}.h3{animation:up 3.6s 2.4s infinite}")
-    s.add(heart(548, 160, .6, PINK, "h1"))
-    s.add(heart(612, 150, .45, "#C9B8FF", "h2"))
-    s.add(heart(530, 140, .4, "#FFB3CB", "h3"))
+    # sticky note on the monitor
+    s.add('<g transform="rotate(8 822 92)"><rect x="806" y="78" width="34" height="32" rx="3" fill="#FFE3A1"/>'
+          '<path d="M812 90h20M812 98h14" stroke="#E0B85A" stroke-width="2.5" stroke-linecap="round"/></g>')
     s.save("hero.svg")
 
 
 # ------------------------------------------------------------------ divider
 def divider():
-    s = Svg(900, 64, "A tiny mochi hopping along")
-    s.add('<line x1="20" y1="52" x2="880" y2="52" stroke="#F2B6CA" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>')
-    s.style("@keyframes walk{0%{transform:translateX(-60px)}100%{transform:translateX(960px)}}"
-            ".walk{animation:walk 14s linear infinite}"
-            "@keyframes hop{0%,100%{transform:translateY(0) scale(1.08,.92)}15%{transform:translateY(0) scale(1)}"
-            "50%{transform:translateY(-14px) scale(.96,1.04)}85%{transform:translateY(0) scale(1)}}"
-            ".hop{animation:hop .7s ease-in-out infinite;transform-origin:0 12px}")
-    s.style(BLINK)
-    s.add(f'<g class="walk"><g transform="translate(0 44) scale(.62)"><g class="hop">{mochi(body="#FFC7D9", cheek=PINK, bow=PINK)}</g></g></g>')
+    s = Svg(900, 64, "A paper plane flying along a dotted line")
+    s.add('<line x1="20" y1="44" x2="880" y2="44" stroke="#F2B6CA" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>')
+    s.style("@keyframes fly{0%{transform:translateX(-60px)}100%{transform:translateX(960px)}}"
+            ".fly{animation:fly 12s linear infinite}"
+            "@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}"
+            ".float{animation:float 1.6s ease-in-out infinite}")
+    s.add(f'<g class="fly"><g transform="translate(0 30)"><g class="float">'
+          f'<path d="M-14 4L22-8 6 14z" fill="#FFFFFF" stroke="{PINK}" stroke-width="2" stroke-linejoin="round"/>'
+          f'<path d="M22-8L2 6l4 8" fill="none" stroke="{PINK}" stroke-width="2" stroke-linejoin="round"/>'
+          f'<path d="M-20 6h-14M-22 12h-8" stroke="{BLUSH}" stroke-width="2.5" stroke-linecap="round"/></g></g></g>')
     s.save("divider.svg")
 
 
-# ------------------------------------------------------------------- waving
-def wave():
-    s = Svg(240, 220, "A mochi waving hello")
-    s.add(f'<rect width="240" height="220" rx="28" fill="#FFEAF1"/>')
-    s.add('<circle cx="200" cy="40" r="46" fill="#FFDCE7"/>')
-    # speech bubble that changes greeting
-    s.add(f'<rect x="96" y="26" width="116" height="44" rx="22" fill="#FFFFFF"/>'
-          f'<path d="M118 66l-8 14 20-12z" fill="#FFFFFF"/>')
-    s.style("@keyframes g{0%,30%{opacity:1}34%,100%{opacity:0}}"
-            ".g1{animation:g 6s infinite}.g2{animation:g 6s 2s infinite;opacity:0}.g3{animation:g 6s 4s infinite;opacity:0}")
-    s.text(154, 54, "hello!", 16, PINK, 600, "middle", 'class="g1"')
-    s.text(154, 54, "你好!", 16, PINK, 600, "middle", 'class="g2"')
-    s.text(154, 54, "hai!", 16, PINK, 600, "middle", 'class="g3"')
-    s.style(BLINK)
-    s.style("@keyframes wv{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(28deg)}}"
-            ".arm{animation:wv .8s ease-in-out infinite;transform-origin:25px -1px}"
-            "@keyframes sq{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}.sq{animation:sq 1.6s ease-in-out infinite;transform-origin:0 12px}")
-    arm = '<ellipse class="arm" cx="31" cy="-4" rx="8" ry="5" fill="#FFFFFF" stroke="#F3D6E0" stroke-width="1"/>'
-    s.add('<ellipse cx="100" cy="186" rx="64" ry="7" fill="#F5C1D3" opacity=".6"/>')
-    s.add(f'<g transform="translate(100 160) scale(1.85)"><g class="sq">{mochi(bow=PINK, arm=arm)}</g></g>')
-    s.save("mochi-wave.svg")
+# ------------------------------------------------------------------ terminal
+def terminal():
+    s = Svg(260, 200, "A tiny terminal saying hello")
+    s.add(f'<rect width="260" height="200" rx="22" fill="{INK}"/>'
+          '<rect x="0" y="0" width="260" height="34" rx="22" fill="#5A4954"/><rect x="0" y="20" width="260" height="14" fill="#5A4954"/>')
+    for i, c in enumerate(("#FF8FA8", "#FFC46B", "#7FD1A8")):
+        s.add(f'<circle cx="{22+i*15}" cy="17" r="5" fill="{c}"/>')
+    s.text(130, 22, "rachel@sunway ~", 11, "#D9C6D0", 400, "middle")
+    lines = [("$ whoami", "#FFB3CB"), ("rachel (lim han xuan)", "#F3ECEF"),
+             ("$ echo hello", "#FFB3CB"), ("hello! 你好! hai!", "#9EE3BE"), ("$ ", "#FFB3CB")]
+    css = []
+    for i, (t, c) in enumerate(lines):
+        a = 4 + i * 12
+        css.append(f"@keyframes l{i}{{0%,{a}%{{opacity:0}}{a+1}%,92%{{opacity:1}}100%{{opacity:0}}}}.l{i}{{animation:l{i} 8s infinite;opacity:0}}")
+        s.text(20, 66 + i * 26, t, 13, c, 400, "start", f'class="l{i}"')
+    s.style("".join(css))
+    s.style("@keyframes cur{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:cur 1s infinite}")
+    s.add(f'<rect class="cur" x="38" y="160" width="8" height="15" rx="2" fill="{PINK}"/>')
+    s.save("terminal.svg")
 
 
 # ------------------------------------------------------------------- footer
 def footer():
-    s = Svg(900, 170, "Four mochis saying thanks for visiting")
-    s.add('<rect width="900" height="170" rx="28" fill="#FFF1F5"/>')
-    s.text(450, 44, "Thanks for dropping by!", 22, INK, 700, "middle")
-    s.style(BLINK)
-    s.style("@keyframes jump{0%,60%,100%{transform:translateY(0) scale(1)}10%{transform:translateY(0) scale(1.1,.9)}"
-            "30%{transform:translateY(-26px) scale(.95,1.05)}50%{transform:translateY(0) scale(1.06,.94)}}"
-            + "".join(f".j{i}{{animation:jump 2.4s {i*.2:.1f}s ease-in-out infinite;transform-origin:0 12px}}" for i in range(4)))
-    for i, (label, bg, fg, body) in enumerate(KINDS):
-        cx = 228 + i * 148
-        s.add(f'<ellipse cx="{cx}" cy="140" rx="44" ry="5" fill="{bg}"/>')
-        s.add(f'<g transform="translate({cx} 118) scale(1.35)"><g class="j{i}">'
-              f'{mochi(body=body, cheek="#FFFFFF" if i else PINK, bow=PINK if i == 0 else None)}</g></g>')
-        s.text(cx, 162, label, 11, fg, 600, "middle")
+    s = Svg(900, 160, "Keyboard keys spelling thanks")
+    s.add('<rect width="900" height="160" rx="28" fill="#FFF1F5"/>')
+    word = "THANKS!"
+    colours = [KINDS[i % 4] for i in range(len(word))]
+    w, gap = 64, 14
+    x0 = 450 - (len(word) * w + (len(word) - 1) * gap) / 2
+    s.style("@keyframes press{0%,30%,100%{transform:translateY(0)}10%{transform:translateY(6px)}}"
+            + "".join(f".p{i}{{animation:press 2.8s {i*.18:.2f}s ease-in-out infinite}}" for i in range(len(word))))
+    for i, ch in enumerate(word):
+        _, bg, fg, _ = colours[i]
+        x = x0 + i * (w + gap)
+        s.add(f'<rect x="{x:.1f}" y="40" width="{w}" height="{w}" rx="16" fill="{fg}" opacity=".25"/>')
+        s.add(f'<g class="p{i}"><rect x="{x:.1f}" y="32" width="{w}" height="{w}" rx="16" fill="{bg}"/>'
+              f'<rect x="{x+8:.1f}" y="38" width="{w-16}" height="{w-22}" rx="11" fill="#FFFFFF" opacity=".45"/></g>')
+        s.text(round(x + w / 2, 1), 76, ch, 26, fg, 700, "middle", f'class="p{i}"')
+    s.text(450, 136, "for dropping by", 15, TEXT2, 400, "middle")
     s.save("footer.svg")
 
 
 if __name__ == "__main__":
+    for old in ("mochi-wave.svg",):
+        if os.path.exists(os.path.join(OUT, old)):
+            os.remove(os.path.join(OUT, old))
     hero()
     divider()
-    wave()
+    terminal()
     footer()
     print("done")
