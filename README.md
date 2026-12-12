@@ -46,16 +46,12 @@
 ## 📊 GitHub stats
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=xuxuannn&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&bg_color=FFF0F5&title_color=EC6A95&icon_color=EC6A95&text_color=4A3B45&ring_color=EC6A95&border_radius=16" alt="GitHub stats"/>
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xuxuannn&layout=compact&langs_count=8&hide_border=true&bg_color=FFF0F5&title_color=EC6A95&text_color=4A3B45&border_radius=16" alt="Top languages"/>
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=xuxuannn&show_icons=true&hide_border=true&bg_color=FFF0F5&title_color=EC6A95&icon_color=EC6A95&text_color=4A3B45&ring_color=EC6A95&border_radius=16" alt="GitHub stats"/>
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xuxuannn&layout=compact&langs_count=8&hide=jupyter%20notebook,ejs,scss&hide_border=true&bg_color=FFF0F5&title_color=EC6A95&text_color=4A3B45&border_radius=16" alt="Top languages"/>
 </p>
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=xuxuannn&hide_border=true&border_radius=16&background=FFF0F5&ring=EC6A95&fire=EC6A95&currStreakNum=4A3B45&sideNums=4A3B45&currStreakLabel=EC6A95&sideLabels=4A3B45&dates=75736E" alt="GitHub streak"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=xuxuannn&bg_color=FFF0F5&color=4A3B45&line=EC6A95&point=4A3B45&area=true&area_color=F9C3C4&hide_border=true&radius=16" width="100%" alt="Contribution graph"/>
 </p>
 
 <picture>
