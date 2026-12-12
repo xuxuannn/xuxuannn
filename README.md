@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="Hi, I'm Rachel (Lim Han Xuan). A cosy desk with code scrolling on the monitor."/>
+<img src="assets/hero-desk.svg" width="100%" alt="Hi, I'm Rachel (Lim Han Xuan). A cosy desk with code scrolling on the monitor."/>
 
 <div align="center">
 
@@ -15,7 +15,7 @@
 
 </div>
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+<img src="assets/divider-plane.svg" width="100%" alt=""/>
 
 ## 🌸 About me
 
@@ -49,7 +49,7 @@
 | 💼 | **[CareerCrafters](https://github.com/xuxuannn/portfolio-management-website)** | Portfolio site where users publish career profiles and recruiters search them | ![PHP](https://img.shields.io/badge/-PHP-777BB4?logo=php&logoColor=white&style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?logo=mysql&logoColor=white&style=flat-square) |
 | 📱 | **[To-Do List](https://github.com/xuxuannn/ToDo-List-App)** & **[BMI Calculator](https://github.com/xuxuannn/bmi-calculator-android)** | Two small Android apps | ![Java](https://img.shields.io/badge/-Java-ED8B00?logo=openjdk&logoColor=white&style=flat-square) ![Android](https://img.shields.io/badge/-Android-3DDC84?logo=android&logoColor=white&style=flat-square) |
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+<img src="assets/divider-plane.svg" width="100%" alt=""/>
 
 ## 📊 GitHub stats
 
@@ -67,4 +67,4 @@
   <img src="https://raw.githubusercontent.com/xuxuannn/xuxuannn/output/snake.svg" width="100%" alt="Snake eating my contributions"/>
 </picture>
 
-<img src="assets/footer.svg" width="100%" alt="Thanks for dropping by"/>
+<img src="assets/footer-keys.svg" width="100%" alt="Thanks for dropping by"/>

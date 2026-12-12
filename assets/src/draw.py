@@ -209,7 +209,7 @@ def hero():
     # sticky note on the monitor
     s.add('<g transform="rotate(8 822 92)"><rect x="806" y="78" width="34" height="32" rx="3" fill="#FFE3A1"/>'
           '<path d="M812 90h20M812 98h14" stroke="#E0B85A" stroke-width="2.5" stroke-linecap="round"/></g>')
-    s.save("hero.svg")
+    s.save("hero-desk.svg")
 
 
 # ------------------------------------------------------------------ divider
@@ -224,7 +224,7 @@ def divider():
           f'<path d="M-14 4L22-8 6 14z" fill="#FFFFFF" stroke="{PINK}" stroke-width="2" stroke-linejoin="round"/>'
           f'<path d="M22-8L2 6l4 8" fill="none" stroke="{PINK}" stroke-width="2" stroke-linejoin="round"/>'
           f'<path d="M-20 6h-14M-22 12h-8" stroke="{BLUSH}" stroke-width="2.5" stroke-linecap="round"/></g></g></g>')
-    s.save("divider.svg")
+    s.save("divider-plane.svg")
 
 
 # ------------------------------------------------------------------ terminal
@@ -266,11 +266,11 @@ def footer():
               f'<rect x="{x+8:.1f}" y="38" width="{w-16}" height="{w-22}" rx="11" fill="#FFFFFF" opacity=".45"/></g>')
         s.text(round(x + w / 2, 1), 76, ch, 26, fg, 700, "middle", f'class="p{i}"')
     s.text(450, 136, "for dropping by", 15, TEXT2, 400, "middle")
-    s.save("footer.svg")
+    s.save("footer-keys.svg")
 
 
 if __name__ == "__main__":
-    for old in ("mochi-wave.svg",):
+    for old in ("mochi-wave.svg", "hero.svg", "divider.svg", "footer.svg"):
         if os.path.exists(os.path.join(OUT, old)):
             os.remove(os.path.join(OUT, old))
     hero()
