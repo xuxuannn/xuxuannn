@@ -10,7 +10,8 @@
 
 <img src="https://komarev.com/ghpvc/?username=xuxuannn&label=Profile%20views&color=EC6A95&style=flat" alt="Profile views"/>
 <a href="mailto:limhanxuan2002@gmail.com"><img src="https://img.shields.io/badge/Email-limhanxuan2002-EC6A95?style=flat&logo=gmail&logoColor=white" alt="Email"/></a>
-<a href="https://xuxuannn.github.io"><img src="https://img.shields.io/badge/Portfolio-xuxuannn.github.io-4A3B45?style=flat&logo=googlechrome&logoColor=white" alt="Portfolio"/></a>
+<a href="https://www.rachelme.workers.dev/"><img src="https://img.shields.io/badge/Website-rachelme-4A3B45?style=flat&logo=googlechrome&logoColor=white" alt="Website"/></a>
+<a href="https://www.linkedin.com/in/hanxuan-lim"><img src="https://img.shields.io/badge/LinkedIn-hanxuan--lim-EC6A95?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 
 </div>
 
